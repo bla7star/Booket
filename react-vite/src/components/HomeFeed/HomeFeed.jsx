@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { thunkGetAllBooks } from '../../redux/books';
+import { Link } from 'react-router-dom';
 import BookTile from '../BookTile/BookTile';
 import './HomeFeed.css'
 
@@ -20,6 +21,14 @@ export default function HomeFeed() {
 
     return (
         <>
+            <div className='category-main-cont'>
+                <Link to={'/category/Home'}>Home</Link>
+                <Link to={'/category/Fitness'}>Fitness</Link>
+                <Link to={'/category/Outdoors'}>Outdoors</Link>
+                <Link to={'/category/Self-Improvement'}>Self-Improvement</Link>
+                <Link to={'/category/Tech'}>Tech</Link>
+                <Link to={'/category/Other'}>Other</Link>
+            </div>
             <div className='book-shelf'>
                 <div className='books-container'>
                     {booksArray.map((book) => {
