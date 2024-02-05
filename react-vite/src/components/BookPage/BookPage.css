@@ -1,0 +1,207 @@
+#flip-container {
+    position: relative;
+}
+
+.page .flip {
+    cursor: pointer;
+    margin-bottom: 110%;
+}
+
+.flip .next {
+    margin-right: 0px;
+}
+
+#book-image {
+    position: relative;
+    width: 400px;
+    max-height:350px;
+    border-radius: 10px;
+}
+
+
+.turn-page-next, .turn-page-prev {
+    position: relative;
+    top: 50%;
+}
+
+#book-container {
+    padding-top: 2%;
+	height: 100%;
+    width: 100%;
+    padding-bottom: 5%;
+    background-color: #eee2dc;
+}
+.book {
+	width: 500px;
+	height: 600px;
+	position: relative;
+    left: 50%;
+	transition-duration: 0.5s;
+	perspective: 2000px
+}
+.checkbox {
+	display: none;
+}
+.back-cover {
+	background-color: #123c69;
+	width: 100%;
+	height: 100%;
+	border-radius: 0 15px 15px 0;
+	box-shadow: 0 0 5px rgb(41, 41, 41);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transform-origin: center left;
+}
+.cover {
+	position: absolute;
+	z-index: 1;
+	background-color: #123c69;
+	width: 100%;
+	height: 100%;
+	border-radius: 15px 0px 0px 15px;
+	box-shadow: 0 0 5px rgb(41, 41, 41);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	right: 100%;
+
+}
+.cover label {
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+    position: relative;
+}
+.back-cover {
+	position: relative;
+	z-index: -1;
+}
+.page {
+	position: absolute;
+	background-color: white;
+	width: 450px;
+	height: 550px;
+	border-radius: 0 15px 15px 0;
+	margin-top: 5%;
+	transform-origin: left;
+	transform-style: preserve-3d;
+	transform: rotateY(0deg);
+	transition-duration: 0.6s;
+    text-align: center;
+}
+.page img {
+	width: 100%;
+	height: 100%;
+	border-radius: 15px 0 0 15px;
+}
+.front-page {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	backface-visibility: hidden;
+	box-sizing: border-box;
+	padding: 1rem;
+}
+.back-page {
+	transform: rotateY(180deg);
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	backface-visibility: hidden;
+	z-index: 99;
+}
+.next, .prev {
+	position: absolute;
+	bottom: 1em;
+	cursor: pointer;
+}
+.next {
+	right: 1em;
+}
+.prev {
+	left: 1em;
+}
+#page1 {
+	z-index: 3;
+}
+#page2 {
+	z-index: 2;
+}
+
+#checkbox-cover:checked ~ .book .page {
+	box-shadow: 0 0 3px rgb(99, 98, 98);
+}
+#checkbox-page1:checked ~ .book #page1 {
+	transform: rotateY(-180deg);
+	z-index: 1;
+}
+#checkbox-page2:checked ~ .book #page2 {
+	transform: rotateY(-180deg);
+	z-index: 3;
+}
+
+
+.table-of-contents {
+    position: relative;
+    top: 30%;
+    border: 1px solid #eee2dc;
+    padding: 10px;
+    width: 95%;
+    height: 270px;
+    margin-bottom: 10px;
+	word-wrap: break-word;
+    text-align: center;
+}
+
+#book-toc {
+    position: relative;
+    top: 30%;
+}
+
+.toc {
+    display: grid;
+    justify-content: center;
+}
+
+.toc-item {
+    position: relative;
+    right: 25%;
+}
+
+
+.page-caption {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    text-align: left;
+    margin: 10px 0px;
+    max-height: 260px;
+    display: flex;
+}
+
+.annotation-content  {
+	display: grid;
+	max-width: 100%;
+	font-size: 1;
+	word-wrap: break-word;
+	grid-template-columns: 95% 5%;
+}
+
+
+.annotation-user {
+	font-size: 1.1em;
+	text-decoration: underline;
+}
+
+#annotation-text {
+	margin: 2px;
+	word-wrap: break-word;
+}
+
+.page-revise-button, .tear-button {
+	background-color: white;
+	border: none;
+	margin: 0px 15px 15px 0px;
+	cursor: pointer;
+}
